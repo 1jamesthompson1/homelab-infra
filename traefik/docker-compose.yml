@@ -10,7 +10,7 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - ${STORAGE_PATH}/traefik/certs:/certs:rw
-      - ${STORAGE_PATH}/traefik/dynamic:/dynamic:ro
+      - ./dynamic:/dynamic:ro
       - ${STORAGE_PATH}/traefik/letsencrypt:/letsencrypt
     networks:
       - web
@@ -43,6 +43,9 @@ services:
       - "--accesslog=true"
       - "--providers.file.directory=/dynamic"
       - "--providers.file.watch=true"
+
+    environment:
+      - DOMAIN=${DOMAIN}
 
 networks:
   web:

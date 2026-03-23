@@ -3,21 +3,21 @@
 *.env
 !.env.example
 
-# Docker runtime
-**/acme.json
+# Docker runtime files
+**/*.json
 **/logs/
 **/*.log
-
-# OS
-.DS_Store
-Thumbs.db
 
 # MkDocs
 site/
 
 # Editor
 .vscode/
-.idea/
 *.swp
 *.swo
 *~
+
+# python
+__pycache__/
+*.pyc
+*.pyo

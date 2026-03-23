@@ -1,17 +1,22 @@
-site_name: Homelab Documentation
+site_name: Seirian & James' Homelab
+plugins:
+- search
+markdown_extensions:
+- toc:
+    permalink: true
+- pymdownx.snippets:
+    base_path:
+    - .
 nav:
-  - Home: index.md
-  - Recovery Reference: recovery.md
-  - Services:
-    - Traefik: services/traefik.md
-    - Gitea: services/gitea.md
-    - Nextcloud: services/nextcloud.md
-    - qBittorrent: services/qbittorrent.md
-    - Jellyfin: services/jellyfin.md
-    - Devbox: services/devbox.md
-    - Obsidian: services/obsidian.md
-    - N8N: services/n8n.md
-    - Supersync: services/supersync.md
+- Home: index.md
+- Recovery Reference: recovery.md
+- Services:
+  - Devbox: services/devbox.md
+  - Gitea: services/gitea.md
+  - Nextcloud: services/nextcloud.md
+  - Obsidian Livesync: services/obsidian-livesync.md
+  - Traefik: services/traefik.md
+  - Whoami: services/whoami.md
 theme:
   name: material
   palette:

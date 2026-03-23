@@ -12,6 +12,7 @@ nav:
 - Recovery Reference: recovery.md
 - Services:
   - Devbox: services/devbox.md
+  - Docs Site: services/docs-site.md
   - Gitea: services/gitea.md
   - Nextcloud: services/nextcloud.md
   - Obsidian Livesync: services/obsidian-livesync.md

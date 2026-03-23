@@ -16,6 +16,7 @@ Welcome to Seirian & James' homelab documentation! This is a docs site that is b
 | Service | Image | Status |
 |---------|-------|--------|
 | [devbox](services/devbox.md) | `devbox-devcontainer` | active |
+| [docs-site](services/docs-site.md) | `nginx:alpine` | active |
 | [gitea](services/gitea.md) | `gitea/gitea:1.24.3` | active |
 | [nextcloud](services/nextcloud.md) | `ghcr.io/nextcloud-releases/all-in-one:latest` | active |
 | [obsidian-livesync](services/obsidian-livesync.md) | `couchdb:latest` | active |

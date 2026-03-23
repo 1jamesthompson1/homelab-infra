@@ -28,7 +28,7 @@ Currently includes: Gitea (Git hosting), Nextcloud (cloud storage), Devbox (deve
 
 ## Documentation
 
-Full documentation is available at the [MkDocs site](https://homelab.sjhl.nz) or build locally with `make docs`.
+Full documentation is available at the [MkDocs site](https://docs.sjhl.nz) or build locally with `make docs`.
 
 ## Directory Structure
 

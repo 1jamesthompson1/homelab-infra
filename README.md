@@ -1,117 +1,46 @@
 # homelab-infra
 
-GitOps-managed infrastructure for homelab services.
+GitOps-managed infrastructure for homelab services using Docker Compose and Traefik for routing.
 
-## Quick Start
+## Overview
 
-```bash
-git clone git@gitea.sjhl.nz:james/homelab-infra.git
-cd homelab-infra
+This repository manages a homelab setup with multiple self-hosted services. It uses GitOps principles where infrastructure as code is version-controlled, and documentation is automatically generated from configuration files using MkDocs.
 
-# Set up environment
-cp .env.example .env
-# Edit .env with real values
+### Key Features
 
-# Set up service secrets
-for svc in traefik gitea nextcloud qbittorrent jellyfin devbox obsidian; do
-    [ -f "$svc/.env.example" ] && cp "$svc/.env.example" "$svc/.env"
-    # Edit each .env with real secrets
-done
-
-# Create required Docker networks
-docker network create web
-
-# Start everything
-make up
-```
+- **GitOps Workflow**: All infrastructure configurations are stored in Git
+- **Automated Documentation**: MkDocs site built from actual config files
+- **Service Management**: Makefile for easy service control
+- **Environment Sync**: Pre-commit hooks ensure .env files stay in sync
+- **Backup Integration**: Restic-based backups for data protection
 
 ## Services
 
-| Service | Description | URL |
-|---------|-------------|-----|
-| gitea | Self-hosted Git | [gitea.sjhl.nz](https://gitea.sjhl.nz) |
-| nextcloud | Cloud storage (AIO) | [nextcloud.sjhl.nz](https://nextcloud.sjhl.nz) |
-| devbox | Dev container | Internal only |
-| obsidian | CouchDB for Obsidian LiveSync | Internal |
+Currently includes: Gitea (Git hosting), Nextcloud (cloud storage), Devbox (development container), Obsidian LiveSync (CouchDB), Traefik (reverse proxy), and Whoami (test service).
 
-## Commands
+## Getting Started
 
-```bash
-make up        # Start all services
-make down      # Stop all services
-make restart   # Restart all services
-make status    # Show status of all services
-make logs      # Show recent logs
-make backup    # Run Restic backup
-make init-env  # Create missing .env files from templates
-make env-sync  # Rewrite .env files to match templates
-make docs      # Build MkDocs site
-```
+1. Clone the repo
+2. Copy environment templates: `make init-env`
+3. Edit `.env` files with your secrets
+4. Create Docker networks: `docker network create web`
+5. Start services: `make up`
 
 ## Documentation
 
-This repo uses **MkDocs** with the **include-markdown** plugin to generate live documentation.
-
-### How it works:
-1. Each service page is auto-generated to include:
-   - `docker-compose.yml` configuration
-   - `Dockerfile` (if exists)
-   - `README.md` (if exists)
-   - `.env.example` for environment variables
-
-2. Files are automatically pulled at build time—changes to service files appear in docs immediately
-
-3. Build docs with:
-   ```bash
-   make docs      # Generate docs and build site
-   make serve-docs # Serve docs locally at http://localhost:8000
-   ```
-
-### Pre-commit Checks
-
-This repo includes a pre-commit hook that syncs .env.example from .env schema.
-
-Behavior:
-- `.env` defines the schema: keys, structure, comments
-- `.env.example` provides defaults and is regenerated from `.env`
-- Keys in `.env.example` are kept only if they exist in `.env`
-- Default values are preserved from `.env.example`
-- New keys from `.env` get `__CHANGEME__` placeholder if not in template
-
-One-time install:
-
-```bash
-uvx pre-commit install
-```
-
-Run manually at any time:
-
-```bash
-uvx pre-commit run --all-files
-make env-sync
-```
-
-If files were updated, re-stage and commit again.
+Full documentation is available at the [MkDocs site](https://homelab.sjhl.nz) or build locally with `make docs`.
 
 ## Directory Structure
 
 ```
 homelab-infra/
-├── .env.example          # Global env template
-├── Makefile              # Service management
+├── Makefile              # Service management commands
 ├── backup.sh             # Restic backup script
-├── .pre-commit-config.yaml  # Pre-commit hooks
-├── docs/                 # MkDocs documentation
-├── mkdocs.yml              # MkDocs config
-├── scripts/                # Utility scripts
-└── [service subdirs]/             # All services have their own subdir
-
-
+├── docs/                 # MkDocs documentation source
+├── mkdocs.yml            # MkDocs configuration
+├── scripts/              # Utility scripts
+└── [service]/            # Per-service configurations
+    ├── docker-compose.yml
+    ├── .env.example
+    └── README.md
 ```
-
-## Data Locations
-
-- Configs (in Git): this repo
-- Secrets (not in Git): per-service `.env` files
-- Persistent data: `/mnt/storage/docker-data/<service>`
-- Backups: `/mnt/storage/backups`
